@@ -1,0 +1,23 @@
+:root {
+  --inner-width: 90rem;
+  --scale-min-width: 64.0625rem;
+  --color-yellow: #FFD666;
+  --color-red: #D9362B;
+  --color-ivory: #FEF4DD;
+  --gradient-1-red: #D9362B;
+  --gradient-1-orange: rgb(255 104 58 / 70%);
+  --gradient-2-orange: rgb(255 167 119 / 70%);
+  --gradient-4-ivory: #FEF4DD;
+  --color-text-heading: #712E2B;
+  --color-text-body: #712E2B;
+  --color-text-secondary: #712E2B;
+  --color-outer-shadow: rgb(0 0 0 / 25%);
+}
+
+/* 공통 이너 박스 */
+.inner {
+  --layout-unit: calc(clamp(var(--scale-min-width), 100cqw, var(--inner-width)) / 1440);
+  width: 100%;
+  max-width: var(--inner-width);
+  margin-inline: auto;
+}

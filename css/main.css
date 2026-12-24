@@ -1,0 +1,2012 @@
+/* 메인 배너 */
+.intro {
+  container-type: inline-size;
+  background: var(--color-ivory) url("../images/01_intro/01_간판.svg") center top / auto calc(100% * 892 / 900) repeat-x;
+}
+
+.intro__inner {
+  position: relative;
+  container-type: inline-size;
+  height: calc(900 * var(--layout-unit));
+}
+
+.intro__art {
+  position: absolute;
+  top: calc(var(--top) * var(--layout-unit));
+  left: calc(50% + (var(--left) - 960) * var(--layout-unit));
+  width: calc(var(--width) * var(--layout-unit));
+  height: auto;
+}
+
+.intro__heading {
+  color: var(--color-ivory);
+  font-family: 'Recipekorea', 'Malgun Gothic', sans-serif;
+  font-weight: 400;
+  line-height: 1;
+  text-align: center;
+}
+
+.intro__title,
+.intro__subtitle {
+  position: absolute;
+  inset-inline: 0;
+  white-space: nowrap;
+}
+
+.intro__title {
+  top: calc(143 * var(--layout-unit));
+  inset-inline-start: calc(14 * var(--layout-unit));
+  display: grid;
+  justify-items: center;
+  color: #fff0d9;
+  font-size: calc(130 * var(--layout-unit));
+  letter-spacing: calc(7 * var(--layout-unit));
+}
+
+.intro__title > span {
+  grid-area: 1 / 1;
+}
+
+.intro__title-outline {
+  -webkit-text-stroke: calc(var(--stroke-width) * var(--layout-unit)) currentColor;
+  user-select: none;
+}
+
+.intro__title-outline--outer {
+  --stroke-width: 38;
+}
+
+.intro__title-outline--inner {
+  --stroke-width: 22;
+  color: var(--color-red);
+}
+
+.intro__subtitle {
+  top: calc(311 * var(--layout-unit));
+  inset-inline-end: calc(2 * var(--layout-unit));
+  font-size: calc(48 * var(--layout-unit));
+}
+
+.intro__mascot {
+  --top: 610;
+  --left: 263;
+  --width: 304;
+  --mascot-origin-y: calc(100% * 282 / 289);
+  clip-path: inset(0 0 calc(100% * 7 / 289));
+}
+
+.intro__star--left {
+  --top: 403;
+  --left: 475;
+  --width: 53;
+}
+
+.intro__star--small {
+  --top: 408;
+  --left: 1374;
+  --width: 33;
+}
+
+.intro__star--right {
+  --top: 446;
+  --left: 1424;
+  --width: 52;
+}
+
+.intro__star--left,
+.intro__star--small,
+.intro__star--right {
+  z-index: 2;
+}
+
+.intro__dish {
+  height: calc(var(--height) * var(--layout-unit));
+}
+
+.intro__dish--jjajang {
+  --top: 425;
+  --left: 566;
+  --width: 284;
+  --height: 184;
+}
+
+.intro__dish--cheese {
+  --top: 425;
+  --left: 1068;
+  --width: 286;
+  --height: 184;
+}
+
+.intro__dish--original {
+  --top: 447;
+  --left: 796;
+  --width: 328;
+  --height: 249;
+}
+
+@container (max-width: 64rem) {
+  .intro__inner {
+    --layout-unit: calc(max(var(--scale-min-width) * 0.75, var(--scale-min-width) * 0.65 + 35cqw) / 1440);
+  }
+
+  .intro__mascot {
+    top: auto;
+    bottom: -0.0625rem;
+    left: max(1rem, calc(50% + (var(--left) - 960) * var(--layout-unit)));
+    --mascot-origin-y: 100%;
+    clip-path: none;
+  }
+
+  .intro__star--left,
+  .intro__star--small,
+  .intro__star--right {
+    left: clamp(1rem, calc(50% + (var(--left) - 960) * var(--layout-unit)), calc(100% - var(--width) * var(--layout-unit) - 1rem));
+  }
+}
+
+@media (max-width: 64rem) {
+  .intro {
+    --awning-stripe: #e14f36;
+    background-color: var(--color-ivory);
+    background-image:
+      url("../images/01_intro/01_간판.svg"),
+      linear-gradient(to right,
+        var(--color-red) 0 11.354%,
+        var(--awning-stripe) 11.354% 22.396%,
+        var(--color-red) 22.396% 33.49%,
+        var(--awning-stripe) 33.49% 44.531%,
+        var(--color-red) 44.531% 55.625%,
+        var(--awning-stripe) 55.625% 66.667%,
+        var(--color-red) 66.667% 77.604%,
+        var(--awning-stripe) 77.604% 88.646%,
+        var(--color-red) 88.646% 100%
+      );
+    background-position: center bottom, center top;
+    background-size: 100% auto, 100% calc(100% - 5vw);
+    background-repeat: no-repeat;
+  }
+}
+
+@container (max-width: 37.5rem) {
+  .intro__inner {
+    --narrow-space: calc(37.5rem - 100cqw);
+    height: calc(900 * var(--layout-unit) - 0.1 * var(--narrow-space));
+  }
+
+  .intro__title {
+    top: calc(143 * var(--layout-unit) - 0.1 * var(--narrow-space));
+    inset-inline: 0;
+  }
+
+  .intro__subtitle {
+    top: calc(311 * var(--layout-unit) - 0.1 * var(--narrow-space));
+    inset-inline: 1rem;
+    white-space: normal;
+    word-break: keep-all;
+    line-height: 1.2;
+  }
+
+  .intro__dish--jjajang,
+  .intro__dish--cheese {
+    top: calc(var(--top) * var(--layout-unit) - 0.1 * var(--narrow-space));
+  }
+
+  .intro__dish--jjajang {
+    left: max(0.5rem, calc(50% - 394 * var(--layout-unit)));
+  }
+
+  .intro__dish--cheese {
+    left: auto;
+    right: max(0.5rem, calc(50% - 394 * var(--layout-unit)));
+  }
+
+  .intro__dish--original {
+    top: calc(var(--top) * var(--layout-unit) + 0.04 * var(--narrow-space));
+  }
+
+  .intro__star--left,
+  .intro__star--small,
+  .intro__star--right {
+    top: calc(var(--top) * var(--layout-unit) - 0.1 * var(--narrow-space));
+  }
+
+  .intro__star--small {
+    left: auto;
+    right: calc(1rem + 22 * var(--layout-unit));
+  }
+}
+
+@container (max-width: 35.625rem) {
+  .intro__inner {
+    --dish-unit: max(var(--layout-unit) * 0.88, var(--layout-unit) * 0.94 - (35.625rem - 100cqw) / 7000);
+  }
+
+  .intro__dish {
+    width: calc(var(--width) * var(--dish-unit));
+    height: calc(var(--height) * var(--dish-unit));
+  }
+
+  .intro__dish--jjajang {
+    left: max(1.25rem, calc(50% - 394 * var(--dish-unit)));
+  }
+
+  .intro__dish--cheese {
+    right: max(1.25rem, calc(50% - 394 * var(--dish-unit)));
+  }
+
+  .intro__dish--original {
+    top: calc(var(--top) * var(--layout-unit) + 0.02 * var(--narrow-space));
+    left: calc(50% - 164 * var(--dish-unit));
+  }
+
+  .intro__mascot {
+    width: calc(var(--width) * var(--dish-unit) * 0.9);
+  }
+}
+
+@container (max-width: 31.25rem) {
+  .intro__star--left,
+  .intro__star--small,
+  .intro__star--right {
+    top: calc(425 * var(--layout-unit) - 0.1 * var(--narrow-space) - 2rem);
+    width: calc(var(--width) * var(--layout-unit) * 0.9);
+  }
+
+  .intro__star--left {
+    left: clamp(1rem, 4cqw, 1.25rem);
+  }
+
+  .intro__star--right {
+    left: auto;
+    right: clamp(1rem, 4.5cqw, 1.5rem);
+  }
+
+  .intro__star--small {
+    top: calc(425 * var(--layout-unit) - 0.1 * var(--narrow-space) - 2.4rem);
+    right: calc(clamp(1rem, 4.5cqw, 1.5rem) + 52 * var(--layout-unit));
+  }
+}
+
+@container (max-width: 30rem) {
+  .intro__mascot {
+    z-index: 1;
+    left: 0.5rem;
+  }
+}
+
+@container (max-width: 23.4375rem) {
+  .intro__star--left,
+  .intro__star--small,
+  .intro__star--right {
+    top: calc(369 * var(--layout-unit) - 0.1 * var(--narrow-space) + 0.125rem);
+  }
+}
+
+/* 맛 소개 */
+.flavor {
+  container-type: inline-size;
+  color: var(--color-text-body);
+  background: linear-gradient(
+    var(--color-ivory) 15.3%,
+    #fee8cd 21.8%,
+    #fed9ba 30.6%,
+    #ffc6a0 52.4%,
+    #ff9a73 69.9%,
+    #ea5c44 87.3%,
+    var(--color-red) 96.1%
+  );
+}
+
+.flavor__layout {
+  --unit: var(--layout-unit);
+  --list-width: calc(1188 * var(--unit));
+  --panel-width: calc(748 * var(--unit));
+  --product-width: calc(334 * var(--unit));
+  --item-gap: calc(60 * var(--unit));
+  --row-height: calc(430 * var(--unit));
+  --display-font: 'Recipekorea', 'Malgun Gothic', sans-serif;
+  position: relative;
+  isolation: isolate;
+  padding-block: calc(98 * var(--unit)) calc(88 * var(--unit));
+}
+
+.flavor__layout::before {
+  position: absolute;
+  z-index: -1;
+  inset: 15.3% 0 calc(88 * var(--unit));
+  width: var(--panel-width);
+  margin-inline: auto;
+  border-radius: 0 0 calc(40 * var(--unit)) calc(40 * var(--unit));
+  background: color-mix(in srgb, var(--color-ivory) 40%, transparent);
+  content: '';
+}
+
+.flavor__ribbon {
+  width: calc(220 * var(--unit));
+  aspect-ratio: 220 / 98;
+  margin: 0 auto calc(38 * var(--unit));
+  padding-top: calc(21 * var(--unit));
+  background: url("../images/03_flavor/03_title-ribbon.svg") center / contain no-repeat;
+  font-family: var(--display-font);
+  font-size: calc(28 * var(--unit));
+  line-height: 1;
+  text-align: center;
+}
+
+.flavor__list {
+  width: var(--list-width);
+  margin-inline: auto;
+}
+
+.flavor__item {
+  --photo-column: 1;
+  --copy-column: 2;
+  display: grid;
+  grid-template-columns: var(--product-width) minmax(0, 1fr);
+  column-gap: var(--item-gap);
+  height: var(--row-height);
+}
+
+.flavor__item:last-child {
+  height: calc(448 * var(--unit));
+}
+
+.flavor__item:nth-child(even) {
+  --photo-column: 2;
+  --copy-column: 1;
+  grid-template-columns: minmax(0, 1fr) var(--product-width);
+  text-align: right;
+}
+
+.flavor__product {
+  grid-area: 1 / var(--photo-column);
+  width: 100%;
+  height: auto;
+}
+
+.flavor__copy {
+  grid-area: 1 / var(--copy-column);
+  padding-top: calc(106 * var(--unit));
+}
+
+.flavor__badge {
+  display: grid;
+  place-items: center;
+  width: calc(var(--badge-width) * var(--unit));
+  aspect-ratio: var(--badge-width) / 48;
+  padding-top: calc(7 * var(--unit));
+  background: var(--badge-image) center / contain no-repeat;
+  font-family: var(--display-font);
+  font-size: calc(30 * var(--unit));
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.flavor__item:nth-child(even) .flavor__badge {
+  margin-inline-start: auto;
+}
+
+.flavor__name {
+  display: flex;
+  align-items: center;
+  gap: calc(16 * var(--unit));
+  margin-block: calc(37 * var(--unit)) calc(18 * var(--unit));
+  color: var(--flavor-name-color);
+  font-family: var(--display-font);
+  font-size: calc(68 * var(--unit));
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.flavor__item:nth-child(even) .flavor__name {
+  flex-direction: row-reverse;
+}
+
+.flavor__name img {
+  width: calc(130 * var(--unit));
+  height: auto;
+}
+
+.flavor__description {
+  font-family: 'SuitVariable', 'Malgun Gothic', sans-serif;
+  font-size: calc(22 * var(--unit));
+  font-weight: 600;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.flavor__item--jjajang {
+  --badge-width: 128;
+  --badge-image: url("../images/03_flavor/03_글자장식-1.svg");
+  --flavor-name-color: #753b23;
+}
+
+.flavor__item--cheese {
+  --badge-width: 167;
+  --badge-image: url("../images/03_flavor/03_글자장식-2.svg");
+  --flavor-name-color: #f47935;
+}
+
+.flavor__item--rose {
+  --badge-width: 220;
+  --badge-image: url("../images/03_flavor/03_글자장식-3.svg");
+  --flavor-name-color: #f1607a;
+}
+
+.flavor__item--original {
+  --badge-width: 128;
+  --badge-image: url("../images/03_flavor/03_글자장식-1.svg");
+  --flavor-name-color: var(--color-red);
+}
+
+.flavor__item--mala {
+  --badge-width: 193;
+  --badge-image: url("../images/03_flavor/03_글자장식-4.svg");
+  --flavor-name-color: #b22024;
+}
+
+.flavor__item--mala .flavor__name img {
+  width: calc(144 * var(--unit));
+}
+
+@container (max-width: 64rem) {
+  .flavor__layout {
+    --list-width: min(calc(1188 * var(--unit)), calc(100cqw - 2rem));
+    --panel-width: min(calc(748 * var(--unit)), calc(100cqw - 2rem));
+  }
+
+  .flavor__layout::before {
+    inset-block-start: calc(350 * var(--unit));
+  }
+
+  .flavor__item {
+    position: relative;
+    min-height: var(--row-height);
+    height: auto;
+  }
+
+  .flavor__item:last-child {
+    min-height: calc(448 * var(--unit));
+    height: auto;
+    padding-bottom: calc(12 * var(--unit));
+  }
+
+  .flavor__product {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    width: var(--product-width);
+    height: auto;
+  }
+
+  .flavor__item:nth-child(even) .flavor__product {
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+  }
+
+  .flavor__description {
+    max-inline-size: min(100%, calc((var(--list-width) + var(--panel-width)) / 2 - var(--product-width) - var(--item-gap) - 0.5rem));
+    overflow-wrap: anywhere;
+  }
+
+  .flavor__name {
+    flex-wrap: wrap;
+  }
+
+  .flavor__item:nth-child(even) .flavor__description {
+    margin-inline-start: auto;
+  }
+}
+
+@container (max-width: 37.5rem) {
+  .flavor__layout {
+    --list-width: calc(100cqw - 2rem);
+    --panel-width: var(--list-width);
+  }
+
+  .flavor__list {
+    display: grid;
+    gap: 4rem;
+  }
+
+  .flavor__item,
+  .flavor__item:nth-child(even),
+  .flavor__item:last-child {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    min-height: 0;
+    height: auto;
+    text-align: center;
+  }
+
+  .flavor__product {
+    position: static;
+  }
+
+  .flavor__item:last-child {
+    padding-bottom: 3rem;
+  }
+
+  .flavor__copy {
+    width: 100%;
+    padding: 0 0.5rem;
+  }
+
+  .flavor__badge {
+    margin-inline: auto;
+  }
+
+  .flavor__name,
+  .flavor__item:nth-child(even) .flavor__name {
+    flex-direction: column;
+    gap: calc(12 * var(--unit));
+    justify-content: center;
+  }
+
+  .flavor__description {
+    max-inline-size: 100%;
+    margin-inline: auto;
+  }
+}
+
+/* 기프트 세트 이벤트 */
+.gift {
+  container-type: inline-size;
+  background: var(--color-red);
+  color: var(--color-ivory);
+  font-family: 'SuitVariable', 'Malgun Gothic', sans-serif;
+  text-align: center;
+}
+
+.gift__layout {
+  --unit: var(--layout-unit);
+  --display-font: 'Recipekorea', 'Malgun Gothic', sans-serif;
+  padding-block: calc(82 * var(--unit)) calc(100 * var(--unit));
+}
+
+.gift__ribbon {
+  width: calc(220 * var(--unit));
+  aspect-ratio: 220 / 98;
+  margin-inline: auto;
+  padding-top: calc(22 * var(--unit));
+  background: url("../images/04_gift/04_title-ribbon.svg") center / contain no-repeat;
+  color: var(--color-text-heading);
+  font-family: var(--display-font);
+  font-size: calc(28 * var(--unit));
+  line-height: 1;
+}
+
+.gift__title {
+  margin: calc(59 * var(--unit)) auto 0;
+  font-family: var(--display-font);
+  font-size: calc(50 * var(--unit));
+  line-height: 1.15;
+  word-break: keep-all;
+}
+
+.gift__description {
+  margin-top: calc(16 * var(--unit));
+  font-size: calc(28 * var(--unit));
+  font-weight: 650;
+  line-height: 1.55;
+  word-break: keep-all;
+}
+
+.gift__card {
+  position: relative;
+  width: calc(1314 * var(--unit));
+  margin: calc(43 * var(--unit)) auto 0;
+  padding: calc(20 * var(--unit));
+  border: calc(6 * var(--unit)) solid var(--color-ivory);
+  border-radius: calc(80 * var(--unit));
+  color: var(--color-text-body);
+}
+
+.gift__bow {
+  position: absolute;
+  z-index: 2;
+  top: calc(-69 * var(--unit));
+  left: calc(-70 * var(--unit));
+  width: calc(293 * var(--unit));
+  height: auto;
+}
+
+.gift__board {
+  position: relative;
+  height: calc(526 * var(--unit));
+  border-radius: calc(54 * var(--unit));
+  background: var(--color-ivory);
+}
+
+.gift__bundle,
+.gift__bonus,
+.gift__plus {
+  position: absolute;
+}
+
+.gift__bundle {
+  top: calc(40 * var(--unit));
+  left: calc(108 * var(--unit));
+  width: calc(600 * var(--unit));
+}
+
+.gift__products {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 600 / 280;
+}
+
+.gift__product {
+  position: absolute;
+  bottom: 0;
+  width: 29.333%;
+  height: 82.857%;
+  object-fit: fill;
+}
+
+.gift__product--mala {
+  left: 0;
+}
+
+.gift__product--cheese {
+  right: 0;
+}
+
+.gift__product--rose,
+.gift__product--jjajang {
+  width: 32.333%;
+  height: 90.357%;
+}
+
+.gift__product--rose {
+  left: 14.667%;
+}
+
+.gift__product--jjajang {
+  right: 14.667%;
+}
+
+.gift__product--original {
+  left: 50%;
+  width: 35%;
+  height: 100%;
+  transform: translateX(-50%);
+}
+
+.gift__pill {
+  display: grid;
+  place-items: center;
+  margin: calc(30 * var(--unit)) auto 0;
+  padding: calc(5 * var(--unit)) calc(8 * var(--unit)) 0;
+  min-height: calc(48 * var(--unit));
+  border-radius: 100vw;
+  background: var(--color-yellow);
+  font-family: var(--display-font);
+  font-size: calc(28 * var(--unit));
+  line-height: 1;
+}
+
+.gift__pill--bundle {
+  width: min(100%, calc(300 * var(--unit)));
+}
+
+.gift__pill--bonus {
+  width: min(100%, calc(226 * var(--unit)));
+}
+
+.gift__price {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: center;
+  align-items: end;
+  column-gap: calc(18 * var(--unit));
+  margin-top: calc(14 * var(--unit));
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.gift__old-price {
+  grid-column: 2;
+  color: #a89795;
+  font-size: calc(18 * var(--unit));
+  text-align: right;
+}
+
+.gift__discount {
+  grid-column: 1;
+  grid-row: 2;
+  color: var(--color-red);
+  font-size: calc(40 * var(--unit));
+  font-weight: 700;
+}
+
+.gift__discount small {
+  font-size: 0.75em;
+}
+
+.gift__sale-price {
+  grid-column: 2;
+  grid-row: 2;
+  font-size: calc(40 * var(--unit));
+  font-weight: 750;
+}
+
+.gift__plus {
+  top: calc(219 * var(--unit));
+  left: calc(746 * var(--unit));
+  width: calc(76 * var(--unit));
+  height: auto;
+}
+
+.gift__bonus {
+  top: calc(92 * var(--unit));
+  right: calc(104 * var(--unit));
+  width: calc(299 * var(--unit));
+}
+
+.gift__mascot {
+  width: 100%;
+  height: auto;
+}
+
+.gift__bonus-description {
+  margin-top: calc(14 * var(--unit));
+  font-size: calc(22 * var(--unit));
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.gift__bubble {
+  position: absolute;
+  z-index: 1;
+  top: calc(-78 * var(--unit));
+  right: calc(-192 * var(--unit));
+  display: grid;
+  place-content: center;
+  width: calc(200 * var(--unit));
+  aspect-ratio: 200 / 131;
+  padding-bottom: calc(5 * var(--unit));
+  background: url("../images/04_gift/04_bubble.svg") center / contain no-repeat;
+  filter: drop-shadow(calc(2 * var(--unit)) calc(3 * var(--unit)) calc(2 * var(--unit)) var(--color-outer-shadow));
+  font-family: 'KccMurukMuruk', 'Recipekorea', sans-serif;
+  font-size: calc(22 * var(--unit));
+  line-height: 1.35;
+}
+
+.gift__button,
+.vote__button,
+.coupon__button {
+  display: block;
+  width: min(calc(530 * var(--unit)), calc(100% - 2rem));
+  min-height: calc(100 * var(--unit));
+  margin: calc(60 * var(--unit)) auto 0;
+  padding: calc(12 * var(--unit)) 1rem;
+  border: 0;
+  border-radius: 100vw;
+  background: var(--color-text-heading);
+  background-image: linear-gradient(var(--color-yellow), var(--color-yellow));
+  background-position: center bottom;
+  background-size: 100% 0%;
+  background-repeat: no-repeat;
+  color: var(--color-ivory);
+  font-family: var(--display-font);
+  font-size: calc(36 * var(--unit));
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-size 0.35s ease, color 0.25s ease, filter 0.2s ease;
+}
+
+.gift__button:hover,
+.vote__button:hover,
+.coupon__button:hover,
+.event-popup__confirm:hover {
+  background-size: 100% 100%;
+  color: var(--color-text-heading);
+}
+
+.gift__button:active,
+.vote__button:active,
+.coupon__button:active,
+.event-popup__confirm:active {
+  filter: brightness(0.9);
+}
+
+.gift__button:focus-visible,
+.vote__button:focus-visible,
+.coupon__button:focus-visible,
+.event-popup__confirm:focus-visible {
+  outline: 0.1875rem solid var(--color-yellow);
+  outline-offset: 0.25rem;
+}
+
+@container (max-width: 64rem) {
+  .gift__title,
+  .gift__description {
+    padding-inline: 1.5rem;
+  }
+
+  .gift__card {
+    width: min(calc(840 * var(--unit)), calc(100% - 4rem));
+    margin-top: calc(100 * var(--unit));
+  }
+
+  .gift__bow {
+    left: calc(-38 * var(--unit));
+    width: calc(240 * var(--unit));
+  }
+
+  .gift__board {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(34 * var(--unit));
+    height: auto;
+    padding: calc(50 * var(--unit)) calc(32 * var(--unit));
+  }
+
+  .gift__bundle,
+  .gift__bonus,
+  .gift__plus {
+    position: relative;
+    inset: auto;
+  }
+
+  .gift__bundle {
+    width: min(100%, calc(600 * var(--unit)));
+  }
+
+  .gift__bubble {
+    top: calc(-131 * var(--unit));
+    right: calc(-115 * var(--unit));
+  }
+}
+
+@container (max-width: 37.5rem) {
+  .gift__card {
+    width: calc(100% - 2rem);
+    margin-top: calc(85 * var(--unit));
+    padding: 0.5rem;
+    border-radius: calc(48 * var(--unit));
+  }
+
+  .gift__board {
+    padding-inline: 0.75rem;
+    border-radius: calc(34 * var(--unit));
+  }
+
+  .gift__bow {
+    top: calc(-40 * var(--unit));
+    left: -0.5rem;
+    width: calc(175 * var(--unit));
+  }
+
+  .gift__bonus {
+    width: min(100%, calc(299 * var(--unit)));
+    margin-top: 0.5rem;
+  }
+
+  .gift__bubble {
+    position: absolute;
+    top: -2rem;
+    right: calc(-1 * min(104 * var(--unit), (100cqw - 299 * var(--unit)) / 2 - 2rem));
+    width: min(calc(155 * var(--unit)), 32cqw);
+    font-size: calc(19 * var(--unit));
+  }
+
+  .gift__title {
+    line-height: 1.3;
+  }
+}
+
+/* 마스코트 소개 */
+.mascot {
+  container-type: inline-size;
+  background: var(--color-red);
+  color: var(--color-ivory);
+  font-family: 'SuitVariable', 'Malgun Gothic', sans-serif;
+  text-align: center;
+}
+
+.mascot__intro,
+.mascot__showcase-inner,
+.mascot__choices {
+  --unit: var(--layout-unit);
+  --display-font: 'Recipekorea', 'Malgun Gothic', sans-serif;
+}
+
+.mascot__intro {
+  position: relative;
+  height: calc(367 * var(--unit));
+  padding-top: calc(110 * var(--unit));
+}
+
+.mascot__title,
+.mascot__choices-title {
+  font-family: var(--display-font);
+  font-size: calc(50 * var(--unit));
+  line-height: 1.1;
+  word-break: keep-all;
+}
+
+.mascot__description {
+  margin-top: calc(20 * var(--unit));
+  font-size: calc(28 * var(--unit));
+  font-weight: 600;
+  line-height: 1.55;
+  word-break: keep-all;
+}
+
+.mascot__name {
+  margin-top: calc(6 * var(--unit));
+  font-size: calc(34 * var(--unit));
+  font-weight: 700;
+  line-height: 1.25;
+  word-break: keep-all;
+}
+
+.mascot__showcase {
+  background:
+    url("../images/05_mascot/05_cloud.svg") center top / 100% auto no-repeat,
+    linear-gradient(var(--color-ivory), var(--color-ivory)) center bottom / 100% calc(100% - 7cqw) no-repeat;
+}
+
+.mascot__showcase-inner {
+  position: relative;
+  height: calc(796 * var(--unit));
+}
+
+.mascot__rabbit {
+  position: absolute;
+  bottom: 0;
+  height: auto;
+}
+
+.mascot__rabbit--first {
+  left: calc(50% - 718 * var(--unit));
+  width: calc(596 * var(--unit));
+}
+
+.mascot__rabbit--second {
+  right: calc(50% - 647 * var(--unit));
+  width: calc(553 * var(--unit));
+}
+
+.mascot__slogan {
+  position: absolute;
+  top: calc(310 * var(--unit));
+  inset-inline: 0;
+  color: var(--color-red);
+  font-family: 'KccMurukMuruk', 'Recipekorea', sans-serif;
+  font-size: calc(34 * var(--unit));
+  line-height: 1.6;
+}
+
+.mascot__choices {
+  padding-block: calc(92 * var(--unit)) calc(90 * var(--unit));
+}
+
+.mascot__cards {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: calc(50 * var(--unit));
+  margin-top: calc(28 * var(--unit));
+}
+
+.mascot__card {
+  width: calc(var(--card-width) * var(--unit));
+}
+
+.mascot__card--first {
+  --card-width: 470;
+}
+
+.mascot__card--second {
+  --card-width: 442;
+}
+
+.mascot__card img {
+  width: 100%;
+  aspect-ratio: var(--card-width) / 470;
+  height: auto;
+  border: calc(10 * var(--unit)) solid var(--color-ivory);
+  border-radius: calc(40 * var(--unit));
+  background-color: var(--color-ivory);
+  object-fit: cover;
+  box-shadow: 0 0 0 0 var(--color-ivory), 0 0 0 0 transparent;
+  transition: transform 0.3s ease, box-shadow 0.35s ease-out;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mascot__card:hover img {
+    transform: translateY(-0.375rem) scale(1.04);
+    box-shadow: 0 0 0 calc(4 * var(--unit)) var(--color-ivory), 0 0.5rem 1rem calc(2 * var(--unit)) var(--color-outer-shadow);
+  }
+}
+
+.mascot__card-name {
+  display: block;
+  margin-top: calc(36 * var(--unit));
+  font-family: var(--display-font);
+  font-size: calc(30 * var(--unit));
+  line-height: 1.1;
+}
+
+.mascot__offer {
+  margin-top: calc(30 * var(--unit));
+  font-size: calc(28 * var(--unit));
+  font-weight: 600;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.mascot__offer strong {
+  font-weight: 800;
+}
+
+@container (max-width: 64rem) {
+  .mascot__intro {
+    height: auto;
+    padding: calc(95 * var(--unit)) 1rem calc(50 * var(--unit));
+  }
+
+  .mascot__showcase-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 0.75rem;
+    height: auto;
+    padding: calc(180 * var(--unit)) 0.75rem 0;
+  }
+
+  .mascot__rabbit {
+    position: static;
+    max-width: calc((100% - 0.75rem) / 2);
+  }
+
+  .mascot__slogan {
+    top: calc(72 * var(--unit));
+  }
+
+  .mascot__choices {
+    padding-inline: 1rem;
+  }
+
+  .mascot__cards {
+    gap: calc(30 * var(--unit));
+  }
+
+  .mascot__card {
+    max-width: calc((100% - 30 * var(--unit)) / 2);
+  }
+}
+
+@container (min-width: 37.5625rem) and (max-width: 64rem) {
+  .mascot__showcase-inner {
+    gap: calc(250 * var(--unit));
+    padding-top: calc(180 * var(--unit) - clamp(0px, (100cqw - 48rem) * 0.09, 32 * var(--unit)));
+  }
+
+  .mascot__rabbit {
+    max-width: calc((100% - 250 * var(--unit)) / 2);
+  }
+
+  .mascot__slogan {
+    top: calc(50% + clamp(-34 * var(--unit), 30 * var(--unit) - (100cqw - 48rem) * 0.178, 30 * var(--unit)));
+    inset-inline: calc(50% - 125 * var(--unit));
+    transform: translateY(-50%);
+  }
+}
+
+@container (max-width: 37.5rem) {
+  .mascot__title,
+  .mascot__choices-title {
+    line-height: 1.3;
+  }
+
+  .mascot__showcase-inner {
+    padding-inline: 0.5rem;
+  }
+
+  .mascot__cards {
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .mascot__card {
+    max-width: 100%;
+  }
+}
+
+/* 떡볶이 취향 투표 */
+.vote {
+  container-type: inline-size;
+  background: linear-gradient(
+    var(--color-red) 5%,
+    #e7553f 20%,
+    #f67b59 40%,
+    #fc8b66 50%,
+    #ffa179 60%,
+    #ffb991 70%,
+    #ffc8a4 80%,
+    #fedbbc 90%,
+    var(--color-ivory) 100%
+  );
+  color: var(--color-ivory);
+  font-family: 'SuitVariable', 'Malgun Gothic', sans-serif;
+  text-align: center;
+}
+
+.vote__layout {
+  --unit: var(--layout-unit);
+  --display-font: 'Recipekorea', 'Malgun Gothic', sans-serif;
+  padding-block: calc(120 * var(--unit)) calc(142 * var(--unit));
+}
+
+.vote__title {
+  font-family: var(--display-font);
+  font-size: calc(50 * var(--unit));
+  line-height: 1;
+  word-break: keep-all;
+}
+
+.vote__description {
+  margin-top: calc(22 * var(--unit));
+  font-size: calc(28 * var(--unit));
+  font-weight: 600;
+  line-height: 1.55;
+  word-break: keep-all;
+}
+
+.vote__options {
+  --card-gap: calc(30 * var(--unit));
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--card-gap);
+  min-inline-size: 0;
+  margin-top: calc(43 * var(--unit));
+  border: 0;
+}
+
+.vote__legend,
+.vote__option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.vote__option {
+  position: relative;
+  display: block;
+  width: calc(240 * var(--unit));
+  cursor: pointer;
+}
+
+.vote__card {
+  --selection-width: 0rem;
+  --card-shadow: calc(2 * var(--unit)) calc(3 * var(--unit)) calc(2 * var(--unit)) var(--color-outer-shadow);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(30 * var(--unit));
+  aspect-ratio: 240 / 380;
+  padding-top: calc(38 * var(--unit));
+  border: 0.5rem solid transparent;
+  border-radius: calc(30 * var(--unit));
+  background: #fff;
+  color: var(--color-text-heading);
+  box-shadow: 0 0 0 var(--selection-width) var(--color-red), var(--card-shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vote__product {
+  width: min(calc(180 * var(--unit)), 81%);
+  height: auto;
+  transition: transform 0.2s ease;
+}
+
+.vote__name {
+  font-family: var(--display-font);
+  font-size: calc(28 * var(--unit));
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.vote__check {
+  position: absolute;
+  top: calc(12 * var(--unit));
+  right: calc(12 * var(--unit));
+  width: calc(44 * var(--unit));
+  height: auto;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .vote__option:hover .vote__card {
+    --card-shadow: 0 0.5rem 1rem var(--color-outer-shadow);
+    transform: translateY(-0.375rem);
+  }
+
+  .vote__option:hover .vote__product {
+    transform: scale(1.05);
+  }
+}
+
+.vote__option:active .vote__card {
+  --card-shadow: 0 0.125rem 0.25rem var(--color-outer-shadow);
+  transform: translateY(0.125rem);
+}
+
+.vote__option input:checked + .vote__card {
+  --selection-width: 0.5rem;
+}
+
+.vote__option input:checked + .vote__card .vote__check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.vote__option input:focus-visible + .vote__card {
+  outline: 0.1875rem solid var(--color-yellow);
+  outline-offset: 0.625rem;
+}
+
+/* 공통 안내 팝업 */
+.event-popup {
+  width: min(39.375rem, calc(100% - 2rem));
+  max-width: calc(100% - 2rem);
+  max-height: calc(100% - 2rem);
+  margin: auto;
+  padding: 5.875rem 1.5rem 3.0625rem;
+  overflow: auto;
+  border: 0;
+  border-radius: 1.875rem;
+  background: #fff;
+  color: var(--color-text-heading);
+  box-shadow: 0 0.625rem 1.25rem var(--color-outer-shadow);
+  font-family: 'Recipekorea', 'Malgun Gothic', sans-serif;
+  text-align: center;
+}
+
+.event-popup::backdrop {
+  background: var(--color-outer-shadow);
+}
+
+.event-popup__title {
+  font-size: 32pt;
+  line-height: 1;
+  outline: none;
+  word-break: keep-all;
+}
+
+.event-popup--notice[open] {
+  display: grid;
+  grid-template-rows: minmax(14.375rem, auto) auto;
+  align-content: start;
+  padding-block: 0 3.0625rem;
+}
+
+.event-popup--notice .event-popup__message {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 3.25rem;
+}
+
+.event-popup--notice .event-popup__title,
+.event-popup--notice .event-popup__description {
+  margin: 0;
+  font-size: 20pt;
+  line-height: 2.4375rem;
+}
+
+.event-popup__description {
+  margin-top: 1.9375rem;
+  font-size: 20pt;
+  line-height: 1;
+  word-break: keep-all;
+}
+
+.event-popup__confirm {
+  display: block;
+  width: 8.4375rem;
+  min-height: 2.8125rem;
+  margin: 2.375rem auto 0;
+  padding: 0.375rem 0.75rem;
+  border: 0.125rem solid var(--color-text-heading);
+  border-radius: 100vw;
+  background: #fff;
+  background-image: linear-gradient(var(--color-yellow), var(--color-yellow));
+  background-position: center bottom;
+  background-size: 100% 0%;
+  background-repeat: no-repeat;
+  color: var(--color-text-heading);
+  font-family: 'SuitVariable', 'Malgun Gothic', sans-serif;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-size 0.35s ease, color 0.25s ease, filter 0.2s ease;
+}
+
+.event-popup--notice .event-popup__confirm {
+  margin-top: 0;
+}
+
+@container (max-width: 64rem) {
+  .vote__layout {
+    padding-inline: 1rem;
+  }
+}
+
+@container (max-width: 37.5rem) {
+  .vote__title {
+    line-height: 1.3;
+  }
+
+  .vote__option {
+    width: min(calc(240 * var(--unit)), calc((100% - var(--card-gap)) / 2));
+  }
+
+}
+
+@media (max-width: 37.5rem) {
+  .event-popup {
+    padding: 4rem 1rem 2.5rem;
+  }
+
+  .event-popup__description {
+    line-height: 1.35;
+  }
+}
+
+/* 배송비 할인 쿠폰 */
+.coupon {
+  container-type: inline-size;
+  background: var(--color-ivory);
+  color: var(--color-text-heading);
+  font-family: 'SuitVariable', 'Malgun Gothic', sans-serif;
+  text-align: center;
+}
+
+.coupon__layout {
+  --unit: var(--layout-unit);
+  --display-font: 'Recipekorea', 'Malgun Gothic', sans-serif;
+  padding-block: calc(70 * var(--unit)) calc(205 * var(--unit));
+}
+
+.coupon__title {
+  font-family: var(--display-font);
+  font-size: calc(50 * var(--unit));
+  line-height: 1;
+  word-break: keep-all;
+}
+
+.coupon__display {
+  position: relative;
+  margin-top: calc(52 * var(--unit));
+}
+
+.coupon__ticket {
+  position: relative;
+  container-type: inline-size;
+  width: min(calc(905 * var(--unit)), calc(100% - 2rem));
+  aspect-ratio: 905 / 409;
+  margin-inline: auto;
+  background: url("../images/07_coupon/07_coupon.svg") center / contain no-repeat;
+  transform: translateX(calc(4.5 * var(--unit)));
+}
+
+.coupon__details {
+  --ticket-unit: calc(100cqw / 905);
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: calc(100% * 683 / 905);
+  padding-top: calc(72 * var(--ticket-unit));
+  color: var(--color-ivory);
+}
+
+.coupon__launch,
+.coupon__label,
+.coupon__amount {
+  font-family: var(--display-font);
+  line-height: 1;
+}
+
+.coupon__launch {
+  font-size: calc(30 * var(--ticket-unit));
+}
+
+.coupon__amount {
+  display: grid;
+  justify-items: center;
+  margin-top: calc(36 * var(--ticket-unit));
+  font-size: calc(80 * var(--ticket-unit));
+  white-space: nowrap;
+}
+
+.coupon__amount > span {
+  grid-area: 1 / 1;
+}
+
+.coupon__amount-outline {
+  -webkit-text-stroke: calc(var(--stroke-width) * var(--ticket-unit)) currentColor;
+  user-select: none;
+}
+
+.coupon__amount-outline--outer {
+  --stroke-width: 16;
+}
+
+.coupon__amount-outline--inner {
+  --stroke-width: 10;
+  color: #d9372a;
+}
+
+.coupon__label {
+  margin-top: calc(30 * var(--ticket-unit));
+  font-size: calc(40 * var(--ticket-unit));
+}
+
+.coupon__condition {
+  margin-top: calc(24 * var(--ticket-unit));
+  padding-inline: 0.5rem;
+  font-size: calc(22 * var(--ticket-unit));
+  font-weight: 600;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.coupon__star {
+  position: absolute;
+  top: calc(var(--top) * var(--unit));
+  left: calc(50% + var(--offset) * var(--unit));
+  width: calc(var(--width) * var(--unit));
+  height: auto;
+}
+
+.coupon__star--left {
+  --top: 176;
+  --offset: -592;
+  --width: 43;
+}
+
+.coupon__star--left-small {
+  --top: 248;
+  --offset: -550;
+  --width: 30;
+}
+
+.coupon__star--right-small {
+  --top: 197;
+  --offset: 516;
+  --width: 26;
+}
+
+.coupon__star--right {
+  --top: 236;
+  --offset: 538;
+  --width: 40;
+}
+
+.coupon__star--right-top {
+  --top: 160;
+  --offset: 571;
+  --width: 22;
+}
+
+.coupon__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(20 * var(--unit));
+  width: min(calc(896 * var(--unit)), calc(100% - 2rem));
+  margin-top: calc(52 * var(--unit));
+}
+
+.coupon__download-icon {
+  position: relative;
+  flex: none;
+  width: calc(36 * var(--unit));
+  aspect-ratio: 1;
+}
+
+.coupon__download-icon img {
+  width: 100%;
+  height: auto;
+  transition: opacity 0.25s ease;
+}
+
+.coupon__download-icon::after {
+  position: absolute;
+  inset: 0;
+  background: url("../images/07_coupon/07_download_b.svg") center / contain no-repeat;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  content: '';
+}
+
+.coupon__button:hover .coupon__download-icon img {
+  opacity: 0;
+}
+
+.coupon__button:hover .coupon__download-icon::after {
+  opacity: 1;
+}
+
+@container (max-width: 64rem) {
+  .coupon__title {
+    padding-inline: 1rem;
+  }
+}
+
+@container (max-width: 56.25rem) {
+  .coupon__star {
+    display: none;
+  }
+}
+
+@container (max-width: 37.5rem) {
+  .coupon__title {
+    line-height: 1.3;
+  }
+
+  .coupon__details {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: calc(100% * 400 / 409);
+    padding: 0 0.4rem;
+  }
+
+  .coupon__launch {
+    font-size: max(0.72rem, calc(30 * var(--ticket-unit)));
+  }
+
+  .coupon__amount {
+    margin-top: max(0.4rem, calc(36 * var(--ticket-unit)));
+    font-size: max(1.8rem, calc(80 * var(--ticket-unit)));
+  }
+
+  .coupon__label {
+    margin-top: max(0.375rem, calc(30 * var(--ticket-unit)));
+    font-size: max(0.95rem, calc(40 * var(--ticket-unit)));
+  }
+
+  .coupon__condition {
+    margin-top: max(0.375rem, calc(24 * var(--ticket-unit)));
+    padding-inline: 0;
+    font-size: max(0.625rem, calc(22 * var(--ticket-unit)));
+    line-height: 1.35;
+  }
+}
+
+/* 이벤트 유의사항 */
+.notice {
+  container-type: inline-size;
+  background: var(--color-red);
+  color: var(--color-ivory);
+  font-family: 'SuitVariable', 'Malgun Gothic', sans-serif;
+}
+
+.notice__layout {
+  --unit: var(--layout-unit);
+  padding: calc(90 * var(--unit)) 1rem calc(84 * var(--unit));
+}
+
+.notice__content {
+  width: min(calc(1060 * var(--unit)), 100%);
+  margin-inline: auto;
+  padding-inline-start: clamp(0px, calc((100% - 910 * var(--unit)) / 2), calc(75 * var(--unit)));
+}
+
+.notice__title {
+  font-family: 'Recipekorea', 'Malgun Gothic', sans-serif;
+  font-size: calc(38 * var(--unit));
+  line-height: 1;
+}
+
+.notice__groups {
+  display: grid;
+  gap: calc(44 * var(--unit));
+  margin-top: calc(44 * var(--unit));
+  font-size: calc(26 * var(--unit));
+  line-height: calc(45 * var(--unit));
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+.notice__group h3 {
+  font-weight: 700;
+}
+
+.notice__list {
+  padding-inline-start: calc(46 * var(--unit));
+  list-style: disc;
+}
+
+/* 섹션별 스크롤 등장 효과 */
+@keyframes entrance-pop {
+  0% {
+    opacity: 0;
+    scale: var(--pop-start, 0.86);
+  }
+
+  65% {
+    opacity: 1;
+    scale: var(--pop-peak, 1.06);
+  }
+
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes entrance-rise {
+  from {
+    opacity: 0;
+    translate: 0 var(--rise-distance, 0.5rem);
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes entrance-side {
+  from {
+    opacity: 0;
+    translate: var(--slide-x, -1rem) var(--slide-y, 0px);
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes entrance-ribbon {
+  0% {
+    opacity: 0;
+    rotate: -5deg;
+  }
+
+  45% {
+    opacity: 1;
+    rotate: 3deg;
+  }
+
+  75% {
+    rotate: -1deg;
+  }
+
+  100% {
+    opacity: 1;
+    rotate: 0deg;
+  }
+}
+
+@keyframes entrance-stars {
+  0% {
+    opacity: 0;
+    scale: 0.9;
+  }
+
+  20% {
+    opacity: 1;
+    scale: 1;
+  }
+
+  40% {
+    opacity: 0.45;
+  }
+
+  60% {
+    opacity: 1;
+  }
+
+  80% {
+    opacity: 0.45;
+  }
+
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes entrance-check {
+  0% {
+    opacity: 0;
+    scale: 0.75;
+  }
+
+  65% {
+    opacity: 1;
+    scale: 1.15;
+  }
+
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .intro.motion-ready :is(.intro__title, .intro__subtitle, .intro__dish, .intro__star--left, .intro__star--small, .intro__star--right),
+  .flavor__item.motion-ready :is(.flavor__product, .flavor__copy),
+  .gift__bow.motion-ready,
+  .gift__bubble.motion-ready,
+  .mascot__rabbit.motion-ready,
+  .vote__option.motion-ready,
+  .coupon__display.motion-ready :is(.coupon__ticket, .coupon__star) {
+    opacity: 0;
+  }
+
+  /* 메인 배너 */
+  .intro.motion-ready.is-visible .intro__title {
+    --pop-start: 0.94;
+    --pop-peak: 1.035;
+    animation: entrance-pop 0.45s ease-out both;
+  }
+
+  .intro.motion-ready.is-visible .intro__subtitle {
+    animation: entrance-rise 0.4s ease-out 0.1s both;
+  }
+
+  .intro.motion-ready.is-visible .intro__dish {
+    animation: entrance-pop 0.4s ease-out var(--dish-delay) both;
+  }
+
+  .intro__dish--jjajang {
+    --dish-delay: 0.12s;
+  }
+
+  .intro__dish--cheese {
+    --dish-delay: 0.22s;
+  }
+
+  .intro__dish--original {
+    --dish-delay: 0.32s;
+  }
+
+  .intro.motion-ready.is-visible :is(.intro__star--left, .intro__star--small, .intro__star--right) {
+    animation: entrance-stars 0.8s ease-in-out 1.02s both;
+  }
+
+  /* 맛 소개 */
+  .flavor__item:nth-child(even) {
+    --slide-x: 1rem;
+  }
+
+  .flavor__item.motion-ready.is-visible .flavor__product {
+    animation: entrance-side 0.55s ease-out both;
+  }
+
+  .flavor__item.motion-ready.is-visible .flavor__copy {
+    animation: entrance-rise 0.5s ease-out 0.1s both;
+  }
+
+  /* 기프트 세트 이벤트 */
+  .gift__bow.motion-ready.is-visible {
+    animation: entrance-ribbon 0.55s ease-out both;
+  }
+
+  .gift__bubble.motion-ready.is-visible {
+    animation: entrance-rise 0.4s ease-out both;
+  }
+
+  /* 마스코트 소개 */
+  .mascot__showcase {
+    overflow: clip;
+  }
+
+  .mascot__rabbit.motion-ready.is-visible {
+    --rise-distance: 1.25rem;
+    animation: entrance-rise 0.55s ease-out both;
+  }
+
+  .mascot__rabbit--second.motion-ready.is-visible {
+    animation-delay: 0.1s;
+  }
+
+  /* 떡볶이 취향 투표 */
+  .vote__option.motion-ready.is-visible {
+    animation: entrance-rise 0.42s ease-out var(--card-delay, 0s) both;
+  }
+
+  .vote__option:nth-of-type(2) {
+    --card-delay: 0.08s;
+  }
+
+  .vote__option:nth-of-type(3) {
+    --card-delay: 0.16s;
+  }
+
+  .vote__option:nth-of-type(4) {
+    --card-delay: 0.24s;
+  }
+
+  .vote__option:nth-of-type(5) {
+    --card-delay: 0.32s;
+  }
+
+  .vote__option input:checked + .vote__card .vote__check {
+    animation: entrance-check 0.28s ease-out both;
+  }
+
+  /* 배송비 할인 쿠폰 */
+  .coupon__display.motion-ready.is-visible .coupon__ticket {
+    --rise-distance: -1rem;
+    animation: entrance-rise 0.5s ease-out both;
+  }
+
+  .coupon__display.motion-ready.is-visible .coupon__star {
+    animation: entrance-stars 0.8s ease-in-out 0.58s both;
+  }
+}
+
+@container (max-width: 37.5rem) {
+  .flavor__item,
+  .flavor__item:nth-child(even) {
+    --slide-x: 0px;
+    --slide-y: 1rem;
+  }
+}
+
+/* 섹션별 보조 등장 효과 */
+@keyframes entrance-mascot-pop {
+  0% {
+    opacity: 0;
+    translate: 0 1.5rem;
+    scale: 0.92;
+  }
+
+  65% {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1.06;
+  }
+
+  82% {
+    opacity: 1;
+    translate: 0 0;
+    scale: 0.985;
+  }
+
+  100% {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+
+@keyframes entrance-fade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-soft.motion-ready,
+  .intro.motion-ready .intro__mascot {
+    opacity: 0;
+  }
+
+  .motion-soft.motion-ready.is-visible {
+    animation: entrance-rise 0.45s ease-out var(--motion-delay, 0s) both;
+  }
+
+  /* 메인 배너 */
+  .intro.motion-ready {
+    overflow: clip;
+  }
+
+  .intro.motion-ready.is-visible .intro__mascot {
+    transform-origin: center var(--mascot-origin-y);
+    animation: entrance-mascot-pop 0.5s ease-out 0.46s both;
+  }
+
+  /* 히어로 */
+  .hero__brand.motion-soft.is-visible {
+    --pop-start: 0.94;
+    --pop-peak: 1.025;
+    animation: entrance-pop 0.45s ease-out both;
+  }
+
+  .hero__tagline {
+    --motion-delay: 0.06s;
+  }
+
+  .hero__title {
+    --motion-delay: 0.1s;
+  }
+
+  .hero__promotion {
+    --motion-delay: 0.15s;
+  }
+
+  .hero__arrival.motion-soft.is-visible,
+  .hero__products.motion-soft.is-visible {
+    animation: entrance-fade 0.45s ease-out both;
+  }
+
+  /* 맛 소개 */
+  .flavor__ribbon.motion-soft.is-visible {
+    --pop-start: 0.94;
+    --pop-peak: 1.025;
+    animation: entrance-pop 0.45s ease-out both;
+  }
+
+  /* 기프트 세트 이벤트 */
+  .gift__ribbon.motion-soft.is-visible,
+  .gift__products.motion-soft.is-visible,
+  .gift__plus.motion-soft.is-visible {
+    --pop-start: 0.94;
+    --pop-peak: 1.025;
+    animation: entrance-pop 0.45s ease-out both;
+  }
+
+  .gift__title,
+  .gift__pill {
+    --motion-delay: 0.06s;
+  }
+
+  .gift__description,
+  .gift__price,
+  .gift__bonus-description {
+    --motion-delay: 0.12s;
+  }
+
+  .gift__mascot {
+    --rise-distance: 0.75rem;
+  }
+
+  /* 마스코트 소개 */
+  .mascot__description {
+    --motion-delay: 0.07s;
+  }
+
+  .mascot__name {
+    --motion-delay: 0.13s;
+  }
+
+  .mascot__card--second {
+    --motion-delay: 0.08s;
+  }
+
+  /* 떡볶이 취향 투표 */
+  .vote__description {
+    --motion-delay: 0.08s;
+  }
+
+  /* 배송비 할인 쿠폰 */
+  .coupon__button {
+    --motion-delay: 0.05s;
+  }
+
+  /* 이벤트 유의사항 */
+  .notice__title.motion-soft.is-visible,
+  .notice__group.motion-soft.is-visible {
+    animation: entrance-fade 0.45s ease-out both;
+  }
+}
